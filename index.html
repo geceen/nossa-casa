@@ -458,7 +458,7 @@ const Store={
    if(db){MODE='cloud';AUTH.need=true;setSync('init');
     firebase.auth().onAuthStateChanged(u=>{AUTH.user=u;AUTH.ready=true;if(u){if(!this.subs)this.subscribe()}else{this.unsub()}buildSplash();render()});
     return}
-   MODE='local';COLS.forEach(c=>D[c]={});D.cfg=defaultCfg();loadFrom('casa_local');setSync('local');buildSplash();render();return
+   AUTH.need=false;MODE='local';COLS.forEach(c=>D[c]={});D.cfg=defaultCfg();loadFrom('casa_local');setSync('local');buildSplash();render();return
   }
   let ns=null;
   for(let i=0;i<30 && !(window.claude&&window.claude.use);i++) await new Promise(r=>setTimeout(r,100));
